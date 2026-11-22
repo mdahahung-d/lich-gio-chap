@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7a1f2b">
+<!-- Trang sinh tự động bởi tools/build-pages.js — sửa ở index.html rồi chạy lại script -->
+<title>Đổi ngày giỗ Âm lịch sang Dương lịch các năm – tra nhanh, miễn phí</title>
+<meta name="description" content="Nhập ngày giỗ theo Âm lịch, xem ngay ngày Dương lịch tương ứng của năm nay và các năm tới. Có đổi ngày Dương sang Âm, Can Chi, xử lý tháng thiếu ngày 30.">
+<meta name="keywords" content="đổi ngày âm sang dương, đổi ngày giỗ, ngày giỗ âm lịch năm nay, tra ngày giỗ, lịch âm dương, đổi lịch âm">
+<link rel="canonical" href="https://lich-gio-chap.netlify.app/doi-ngay-gio-am-sang-duong.html">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Lịch Giỗ Chạp Gia Đình">
+<meta property="og:title" content="Đổi ngày giỗ Âm lịch sang Dương lịch các năm – tra nhanh, miễn phí">
+<meta property="og:description" content="Nhập ngày giỗ theo Âm lịch, xem ngay ngày Dương lịch tương ứng của năm nay và các năm tới. Có đổi ngày Dương sang Âm, Can Chi, xử lý tháng thiếu ngày 30.">
+<meta property="og:url" content="https://lich-gio-chap.netlify.app/doi-ngay-gio-am-sang-duong.html">
+<meta property="og:image" content="https://lich-gio-chap.netlify.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Đổi ngày giỗ Âm lịch sang Dương lịch","url":"https://lich-gio-chap.netlify.app/doi-ngay-gio-am-sang-duong.html","description":"Nhập ngày giỗ theo Âm lịch, xem ngay ngày Dương lịch tương ứng của năm nay và các năm tới. Có đổi ngày Dương sang Âm, Can Chi, xử lý tháng thiếu ngày 30.","inLanguage":"vi","applicationCategory":"LifestyleApplication","operatingSystem":"Mọi trình duyệt","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}</script>
+<style>
+  :root { --man:#7a1f2b; --man-d:#5e1620; --kem:#fdf6e3; --kem-2:#f8eac4; --vien:#efd89a; --vang:#c99a2e; --chu:#292524; --mo:#57534e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--kem); color:var(--chu); font:17px/1.65 "Be Vietnam Pro", system-ui, "Segoe UI", Roboto, sans-serif; padding-bottom:96px; overflow-wrap:anywhere; }
+  header { background:var(--man); color:var(--kem); }
+  .wrap { max-width:760px; margin:0 auto; padding:0 16px; }
+  header .wrap { display:flex; align-items:center; gap:12px; padding-top:12px; padding-bottom:12px; }
+  header a { color:inherit; text-decoration:none; display:flex; align-items:center; gap:12px; }
+  .logo { width:40px; height:40px; border-radius:50%; background:var(--vang); color:var(--man-d); display:grid; place-items:center; font:700 22px "Noto Serif", serif; flex-shrink:0; }
+  .brand b { font:700 18px "Noto Serif", serif; display:block; line-height:1.2; }
+  .brand small { color:var(--vien); font-size:13px; }
+  nav.crumb { font-size:14px; color:var(--mo); margin:16px 0 4px; }
+  nav.crumb a { color:var(--man); }
+  h1 { font:700 28px/1.3 "Noto Serif", serif; color:var(--man-d); margin:4px 0 12px; }
+  h2 { font:700 21px/1.35 "Noto Serif", serif; color:var(--man-d); margin:28px 0 10px; }
+  p, li { color:var(--chu); }
+  .lead { font-size:18px; color:var(--mo); }
+  .card { background:#fffdf7; border:1px solid var(--vien); border-radius:16px; padding:18px; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+  .prayer { font:19px/1.9 "Noto Serif", Georgia, serif; white-space:pre-wrap; }
+  .ph { background:var(--kem-2); color:var(--man-d); font-weight:600; border-radius:4px; padding:0 4px; }
+  .cta { display:block; text-align:center; background:var(--man); color:#fff; font-weight:700; text-decoration:none; padding:14px 18px; border-radius:14px; margin:18px 0; box-shadow:0 2px 6px rgba(122,31,43,.25); }
+  .cta:hover { background:var(--man-d); }
+  .cta small { display:block; font-weight:500; opacity:.85; }
+  .related { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); padding:0; list-style:none; }
+  .related a { display:block; background:#fff; border:1px solid var(--vien); border-radius:12px; padding:12px 14px; color:var(--man); font-weight:600; text-decoration:none; }
+  .related a:hover { border-color:var(--vang); }
+  .tool { display:grid; gap:12px; grid-template-columns:1fr 1fr; }
+  .tool label { font-size:14px; color:var(--mo); display:block; }
+  .tool select, .tool input { width:100%; max-width:100%; font:inherit; padding:12px; border:1px solid var(--vien); border-radius:12px; background:#fff; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:16px; }
+  th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--kem-2); }
+  th { color:var(--mo); font-weight:600; font-size:14px; }
+  .note { font-size:14px; color:var(--mo); }
+  .result { font-size:18px; margin-top:12px; }
+  footer { margin-top:40px; padding:20px 0; border-top:1px solid var(--vien); text-align:center; font-size:14px; color:var(--mo); }
+  footer a { color:var(--man); }
+  @media (max-width:480px) { h1 { font-size:24px; } .tool { grid-template-columns:1fr; } .prayer { font-size:18px; } }
+</style>
+
+</head>
+<body>
+<header><div class="wrap"><a href="./" aria-label="Về ứng dụng Lịch Giỗ Chạp Gia Đình"><span class="logo" aria-hidden="true">祭</span><span class="brand"><b>Lịch Giỗ Chạp Gia Đình</b><small>&amp; Văn Khấn Tự Điền</small></span></a></div></header>
+<main class="wrap">
+<nav class="crumb"><a href="./">Lịch Giỗ Chạp Gia Đình</a> › Đổi ngày giỗ Âm lịch sang Dương lịch</nav>
+<h1>Đổi ngày giỗ Âm lịch sang Dương lịch</h1>
+
+<p class="lead">Ngày giỗ tính theo Âm lịch nên mỗi năm rơi vào một ngày Dương lịch khác nhau. Chọn ngày, tháng Âm lịch của ngày giỗ để xem ngày Dương lịch các năm.</p>
+<div class="card">
+  <div class="tool">
+    <label>Ngày (Âm lịch)<select id="d"><option value="1">mùng 1</option><option value="2">mùng 2</option><option value="3">mùng 3</option><option value="4">mùng 4</option><option value="5">mùng 5</option><option value="6">mùng 6</option><option value="7">mùng 7</option><option value="8">mùng 8</option><option value="9">mùng 9</option><option value="10">mùng 10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select></label>
+    <label>Tháng (Âm lịch)<select id="m"><option value="1">Tháng Giêng</option><option value="2">Tháng 2</option><option value="3">Tháng 3</option><option value="4">Tháng 4</option><option value="5">Tháng 5</option><option value="6">Tháng 6</option><option value="7">Tháng 7</option><option value="8">Tháng 8</option><option value="9">Tháng 9</option><option value="10">Tháng 10</option><option value="11">Tháng 11</option><option value="12">Tháng Chạp</option></select></label>
+  </div>
+  <table aria-live="polite"><thead><tr><th>Năm Âm lịch</th><th>Ngày Dương lịch</th><th>Còn</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="note" id="note"></p>
+  <a class="cta" id="save" href="./?them=1">💾 Lưu ngày giỗ này vào ứng dụng<small>Tự đếm ngược và nhắc trước 7 ngày, năm nào cũng tự đổi ngày</small></a>
+</div>
+<h2>Đổi ngày Dương lịch sang Âm lịch</h2>
+<div class="card">
+  <label class="note" for="sd">Chọn ngày Dương lịch</label>
+  <div class="tool" style="grid-template-columns:1fr"><input type="date" id="sd"></div>
+  <p class="result" id="sr"></p>
+</div>
+<h2>Cách tính</h2>
+<ul>
+  <li>Âm lịch Việt Nam tính theo múi giờ GMT+7, dựa trên điểm Sóc (trăng mới) và Trung khí.</li>
+  <li>Năm có tháng nhuận: ngày giỗ tính theo tháng chính, không tính tháng nhuận.</li>
+  <li>Giỗ ngày 30 mà tháng Âm năm đó chỉ có 29 ngày: bảng ghi rõ và lấy ngày 29.</li>
+</ul>
+<script>
+// ==CORE_START==
+/* =====================================================================
+   1a. THUẬT TOÁN ÂM LỊCH VIỆT NAM (múi giờ +7)
+   Dựa trên thuật toán công bố của Hồ Ngọc Đức (tính điểm Sóc và Trung khí).
+   ===================================================================== */
+const Lunar = (function () {
+  const TZ = 7;
+  const INT = Math.floor;
+  const PI = Math.PI;
+
+  /** Ngày dương → số ngày Julius */
+  function jdFromDate(dd, mm, yy) {
+    const a = INT((14 - mm) / 12);
+    const y = yy + 4800 - a;
+    const m = mm + 12 * a - 3;
+    let jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - INT(y / 100) + INT(y / 400) - 32045;
+    if (jd < 2299161) jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - 32083;
+    return jd;
+  }
+
+  /** Số ngày Julius → [ngày, tháng, năm] dương */
+  function jdToDate(jd) {
+    let a, b, c;
+    if (jd > 2299160) {
+      a = jd + 32044;
+      b = INT((4 * a + 3) / 146097);
+      c = a - INT((b * 146097) / 4);
+    } else {
+      b = 0;
+      c = jd + 32082;
+    }
+    const d = INT((4 * c + 3) / 1461);
+    const e = c - INT((1461 * d) / 4);
+    const m = INT((5 * e + 2) / 153);
+    const day = e - INT((153 * m + 2) / 5) + 1;
+    const month = m + 3 - 12 * INT(m / 10);
+    const year = b * 100 + d - 4800 + INT(m / 10);
+    return [day, month, year];
+  }
+
+  /** Ngày Sóc (trăng mới) thứ k tính từ 1/1/1900 */
+  function getNewMoonDay(k) {
+    const T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = PI / 180;
+    let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+    Jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+    const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+    const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+    const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+    let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+    C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+    C1 = C1 - 0.0004 * Math.sin(dr * 3 * Mpr);
+    C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+    C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+    C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+    C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+    let deltat;
+    if (T < -11) deltat = 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3;
+    else deltat = -0.000278 + 0.000265 * T + 0.000262 * T2;
+    const JdNew = Jd1 + C1 - deltat;
+    return INT(JdNew + 0.5 + TZ / 24);
+  }
+
+  /** Vị trí mặt trời (0..11, mỗi cung 30°) — dùng để xác định Trung khí */
+  function getSunLongitude(jdn) {
+    const T = (jdn - 2451545.5 - TZ / 24) / 36525, T2 = T * T, dr = PI / 180;
+    const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+    const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+    let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+    DL = DL + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+    let L = (L0 + DL) * dr;
+    L = L - PI * 2 * INT(L / (PI * 2));
+    return INT(L / PI * 6);
+  }
+
+  /** Ngày bắt đầu tháng 11 Âm lịch (tháng chứa Đông chí) của năm yy */
+  function getLunarMonth11(yy) {
+    const off = jdFromDate(31, 12, yy) - 2415021;
+    const k = INT(off / 29.530588853);
+    let nm = getNewMoonDay(k);
+    if (getSunLongitude(nm) >= 9) nm = getNewMoonDay(k - 1);
+    return nm;
+  }
+
+  /** Vị trí tháng nhuận (tính từ tháng 11 năm trước) */
+  function getLeapMonthOffset(a11) {
+    const k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+    let last, i = 1;
+    let arc = getSunLongitude(getNewMoonDay(k + i));
+    do {
+      last = arc;
+      i++;
+      arc = getSunLongitude(getNewMoonDay(k + i));
+    } while (arc !== last && i < 14);
+    return i - 1;
+  }
+
+  /** Dương → Âm. Trả về {day, month, year, leap, jd} */
+  function solarToLunar(dd, mm, yy) {
+    const dayNumber = jdFromDate(dd, mm, yy);
+    // Tìm điểm Sóc gần nhất KHÔNG muộn hơn ngày cần đổi.
+    // Ước lượng k theo chu kỳ trung bình có thể lệch 1 tháng (VD 07/05/2054, 09/04/2062),
+    // nên lùi tiếp cho tới khi monthStart <= dayNumber — tránh ngày âm bằng 0 (BUG03).
+    let k = INT((dayNumber - 2415021.076998695) / 29.530588853) + 1;
+    let monthStart = getNewMoonDay(k);
+    while (monthStart > dayNumber) monthStart = getNewMoonDay(--k);
+    let a11 = getLunarMonth11(yy), b11 = a11, lunarYear;
+    if (a11 >= monthStart) {
+      lunarYear = yy;
+      a11 = getLunarMonth11(yy - 1);
+    } else {
+      lunarYear = yy + 1;
+      b11 = getLunarMonth11(yy + 1);
+    }
+    const lunarDay = dayNumber - monthStart + 1;
+    const diff = INT((monthStart - a11) / 29);
+    let lunarLeap = 0, lunarMonth = diff + 11;
+    if (b11 - a11 > 365) {
+      const leapMonthDiff = getLeapMonthOffset(a11);
+      if (diff >= leapMonthDiff) {
+        lunarMonth = diff + 10;
+        if (diff === leapMonthDiff) lunarLeap = 1;
+      }
+    }
+    if (lunarMonth > 12) lunarMonth -= 12;
+    if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+    return { day: lunarDay, month: lunarMonth, year: lunarYear, leap: lunarLeap, jd: dayNumber };
+  }
+
+  /** Âm → Dương. Trả về [d, m, y] hoặc null nếu tháng nhuận không tồn tại */
+  function lunarToSolar(lunarDay, lunarMonth, lunarYear, lunarLeap) {
+    let a11, b11;
+    if (lunarMonth < 11) {
+      a11 = getLunarMonth11(lunarYear - 1);
+      b11 = getLunarMonth11(lunarYear);
+    } else {
+      a11 = getLunarMonth11(lunarYear);
+      b11 = getLunarMonth11(lunarYear + 1);
+    }
+    const k = INT(0.5 + (a11 - 2415021.076998695) / 29.530588853);
+    let off = lunarMonth - 11;
+    if (off < 0) off += 12;
+    if (b11 - a11 > 365) {
+      const leapOff = getLeapMonthOffset(a11);
+      let leapMonth = leapOff - 2;
+      if (leapMonth < 0) leapMonth += 12;
+      if (lunarLeap && lunarMonth !== leapMonth) return null;
+      if (lunarLeap || off >= leapOff) off += 1;
+    } else if (lunarLeap) {
+      return null;
+    }
+    const monthStart = getNewMoonDay(k + off);
+    return jdToDate(monthStart + lunarDay - 1);
+  }
+
+  /** Số ngày của tháng âm (29 hoặc 30), tháng thường (không nhuận) */
+  function monthLength(lunarMonth, lunarYear) {
+    const s = lunarToSolar(30, lunarMonth, lunarYear, 0);
+    const back = solarToLunar(s[0], s[1], s[2]);
+    return back.day === 30 ? 30 : 29;
+  }
+
+  const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+  const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+
+  function yearCanChi(y) { return CAN[(y + 6) % 10] + ' ' + CHI[(y + 8) % 12]; }
+  function monthCanChi(m, y) { return CAN[(y * 12 + m + 3) % 10] + ' ' + CHI[(m + 1) % 12]; }
+  function dayCanChi(jd) { return CAN[(jd + 9) % 10] + ' ' + CHI[(jd + 1) % 12]; }
+
+  function monthName(m, leap) {
+    const n = m === 1 ? 'Giêng' : m === 12 ? 'Chạp' : String(m);
+    return 'tháng ' + n + (leap ? ' (nhuận)' : '');
+  }
+  function dayName(d) { return (d <= 10 ? 'mùng ' : '') + d; }
+
+  return { jdFromDate, jdToDate, solarToLunar, lunarToSolar, monthLength,
+           yearCanChi, monthCanChi, dayCanChi, monthName, dayName };
+})();
+
+/* =====================================================================
+   1b. CORE — nghiệp vụ thuần, không phụ thuộc trình duyệt
+   ===================================================================== */
+const Core = (function () {
+  /** Chống XSS: escape mọi ký tự có nghĩa trong HTML/thuộc tính.
+   *  BẮT BUỘC dùng khi đưa dữ liệu người dùng vào innerHTML. */
+  const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;', '=': '&#61;' };
+  const esc = s => String(s ?? '').replace(/[&<>"'`=]/g, c => ESC_MAP[c]);
+
+  const uid = () => 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+  /** Làm sạch chuỗi: bỏ ký tự điều khiển & ký tự đảo chiều (giữ xuống dòng/tab), cắt khoảng trắng, giới hạn độ dài */
+  function clean(v, max) {
+    if (typeof v !== 'string') return '';
+    return v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F‪-‮⁦-⁩]/g, '').trim().slice(0, max);
+  }
+  const ID_RE = /^[A-Za-z0-9_-]{1,40}$/;
+  const validIso = v => typeof v === 'string' && v.length <= 40 && !isNaN(Date.parse(v));
+
+  /** Kiểm tra & chuẩn hóa một bản ghi ngày giỗ; trả về null nếu không hợp lệ.
+   *  Dữ liệu phiên bản cũ (chưa có quanHe/diaDiem) vẫn đọc được. */
+  function normalizeItem(o) {
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
+    const ten = clean(o.ten, 160);
+    const ngay = Number(o.ngay), thang = Number(o.thang);
+    if (!ten || !Number.isInteger(ngay) || ngay < 1 || ngay > 30 || !Number.isInteger(thang) || thang < 1 || thang > 12) return null;
+    const now = new Date().toISOString();
+    return {
+      id: typeof o.id === 'string' && ID_RE.test(o.id) ? o.id : uid(),
+      ten, ngay, thang,
+      quanHe: clean(o.quanHe, 60),
+      diaDiem: clean(o.diaDiem, 200),
+      ghiChu: clean(o.ghiChu, 1000),
+      taoLuc: validIso(o.taoLuc) ? o.taoLuc : now,
+      capNhat: validIso(o.capNhat) ? o.capNhat : (validIso(o.taoLuc) ? o.taoLuc : now)
+    };
+  }
+
+  /** Bảo đảm mọi ID trong danh sách là duy nhất (BUG02).
+   *  Bản ghi lặp lại ID được cấp ID mới; trả về {list, fixed: số bản ghi đã đổi ID}. Không sửa mảng gốc. */
+  function dedupeIds(list) {
+    const seen = new Set();
+    let fixed = 0;
+    const out = list.map(it => {
+      if (!seen.has(it.id)) { seen.add(it.id); return it; }
+      let id;
+      do { id = uid(); } while (seen.has(id));
+      seen.add(id);
+      fixed++;
+      return { ...it, id };
+    });
+    return { list: out, fixed };
+  }
+
+  /** Khóa nhận diện trùng: tên (không phân biệt hoa thường/khoảng trắng) + ngày + tháng âm */
+  const dupKey = x => x.ten.normalize('NFC').toLocaleLowerCase('vi').replace(/\s+/g, ' ').trim() + '|' + x.ngay + '|' + x.thang;
+
+  /** Tìm bản ghi trùng: ưu tiên trùng ID, sau đó trùng Tên + Ngày âm */
+  function findConflict(list, item) {
+    let i = list.findIndex(x => x.id === item.id);
+    if (i >= 0) return { index: i, reason: 'id' };
+    const k = dupKey(item);
+    i = list.findIndex(x => dupKey(x) === k);
+    return i >= 0 ? { index: i, reason: 'ten' } : null;
+  }
+
+  /** Gộp dữ liệu nhập vào list hiện có (không sửa list gốc).
+   *  decide(info) → Promise<{action:'overwrite'|'skip'|'copy'|'cancel', applyAll:boolean}>
+   *  Trả về {list, stats} hoặc null nếu người dùng hủy. */
+  async function mergeImport(list, incoming, decide) {
+    const out = list.slice();
+    const stats = { added: 0, overwritten: 0, skipped: 0, copied: 0 };
+    let remembered = null;
+    for (const raw of incoming) {
+      const item = { ...raw };
+      const c = findConflict(out, item);
+      if (!c) { out.push(item); stats.added++; continue; }
+      let action = remembered;
+      if (!action) {
+        const res = await decide({ incoming: item, existing: out[c.index], reason: c.reason });
+        if (!res || res.action === 'cancel') return null;
+        action = res.action;
+        if (res.applyAll) remembered = action;
+      }
+      if (action === 'overwrite') {
+        const old = out[c.index];
+        out[c.index] = { ...item, id: old.id, taoLuc: old.taoLuc, capNhat: new Date().toISOString() };
+        stats.overwritten++;
+      } else if (action === 'copy') {
+        out.push({ ...item, id: uid(), ten: (item.ten + ' (bản sao)').slice(0, 160) });
+        stats.copied++;
+      } else {
+        stats.skipped++;
+      }
+    }
+    return { list: out, stats };
+  }
+
+  /** Ngày dương của lần giỗ kế tiếp tính từ `from` (Date, tính cả hôm nay).
+   *  Ngày 30 rơi vào tháng thiếu → cúng ngày 29 (adjusted = true). Tháng nhuận: cúng theo tháng chính. */
+  function nextOccurrence(day, month, from) {
+    const today = Lunar.solarToLunar(from.getDate(), from.getMonth() + 1, from.getFullYear());
+    for (const ly of [today.year - 1, today.year, today.year + 1]) {
+      let d = day, adjusted = false;
+      if (d === 30 && Lunar.monthLength(month, ly) === 29) { d = 29; adjusted = true; }
+      const s = Lunar.lunarToSolar(d, month, ly, 0);
+      const jd = Lunar.jdFromDate(s[0], s[1], s[2]);
+      if (jd >= today.jd) {
+        return { date: new Date(s[2], s[1] - 1, s[0]), days: jd - today.jd, lunarYear: ly, adjusted };
+      }
+    }
+    return null;
+  }
+
+  /** Ghép thông tin vào mẫu văn khấn → HTML an toàn.
+   *  Toàn bộ mẫu (kể cả mẫu người dùng tự sửa) được escape TRƯỚC, sau đó mới chèn thẻ <span>. */
+  function fillTemplate(text, vals) {
+    let missing = 0;
+    const html = esc(text).replace(/\{([A-Z_]+)\}/g, (m, k) => {
+      if (!Object.prototype.hasOwnProperty.call(vals, k)) return m;    // ô lạ: giữ nguyên chữ
+      if (vals[k]) return `<span class="vk-fill">${esc(vals[k])}</span>`;
+      missing++;
+      return '<span class="vk-empty">……………</span>';
+    });
+    return { html, missing };
+  }
+
+  /** Đọc dữ liệu thô (từ localStorage hoặc file) → danh sách hợp lệ, ID duy nhất */
+  function parseList(arr) {
+    if (!Array.isArray(arr)) return { list: [], fixed: 0, bad: 0 };
+    const valid = arr.map(normalizeItem).filter(Boolean);
+    const { list, fixed } = dedupeIds(valid);
+    return { list, fixed, bad: arr.length - valid.length };
+  }
+
+  return { esc, uid, clean, normalizeItem, dedupeIds, parseList, dupKey, findConflict, mergeImport, nextOccurrence, fillTemplate };
+})();
+
+(function(){
+  var THU=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+  var p=function(n){return (n<10?'0':'')+n};
+  var dEl=document.getElementById('d'), mEl=document.getElementById('m');
+  function today(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate());}
+  function render(){
+    var d=+dEl.value, m=+mEl.value, t=today();
+    var L=Lunar.solarToLunar(t.getDate(),t.getMonth()+1,t.getFullYear()), todayJd=L.jd, adj=false, rows='';
+    for (var y=L.year; y<=L.year+5; y++){
+      var dd=d, a=false;
+      if (d===30 && Lunar.monthLength(m,y)===29){dd=29;a=true;adj=true;}
+      var s=Lunar.lunarToSolar(dd,m,y,0), jd=Lunar.jdFromDate(s[0],s[1],s[2]), dt=new Date(s[2],s[1]-1,s[0]);
+      var left=jd-todayJd;
+      rows+='<tr><td>'+Lunar.yearCanChi(y)+' '+y+'</td><td><b>'+THU[dt.getDay()]+', '+p(s[0])+'/'+p(s[1])+'/'+s[2]+'</b>'+(a?' <span class="note">(tháng thiếu, ngày 29)</span>':'')+'</td><td>'+(left<0?'đã qua':left===0?'hôm nay':left+' ngày')+'</td></tr>';
+    }
+    document.getElementById('rows').innerHTML=rows;
+    document.getElementById('note').textContent=adj?'Ghi chú: năm tháng Âm chỉ có 29 ngày thì giỗ ngày 30 được tính vào ngày 29.':'';
+    document.getElementById('save').href='./?them=1&ngay='+d+'&thang='+m;
+    try{history.replaceState(null,'','?ngay='+d+'&thang='+m);}catch(e){}
+  }
+  var q=new URLSearchParams(location.search), qd=+q.get('ngay'), qm=+q.get('thang');
+  if(qd>=1&&qd<=30) dEl.value=qd; if(qm>=1&&qm<=12) mEl.value=qm;
+  dEl.addEventListener('change',render); mEl.addEventListener('change',render); render();
+  var sd=document.getElementById('sd'), t=today();
+  sd.value=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate());
+  function solar(){ var v=sd.value.split('-').map(Number); if(v.length!==3||!v[0]) return;
+    var l=Lunar.solarToLunar(v[2],v[1],v[0]);
+    document.getElementById('sr').innerHTML='Ngày <b>'+(l.day<=10?'mùng ':'')+l.day+' '+Lunar.monthName(l.month,l.leap)+'</b> năm <b>'+Lunar.yearCanChi(l.year)+'</b> · ngày '+Lunar.dayCanChi(l.jd)+', tháng '+Lunar.monthCanChi(l.month,l.year);
+  }
+  sd.addEventListener('change',solar); solar();
+})();
+</script>
+<h2>Xem thêm</h2>
+<ul class="related">
+  <li><a href="van-khan-ngay-gio.html">📜 Văn khấn ngày giỗ gia tiên</a></li>
+  <li><a href="van-khan-mung-mot.html">🌑 Văn khấn mùng Một</a></li>
+  <li><a href="van-khan-ngay-ram.html">🌕 Văn khấn ngày Rằm</a></li>
+  <li><a href="./">📅 Mở ứng dụng Lịch Giỗ Chạp</a></li>
+</ul>
+</main>
+<footer class="wrap">
+  <p><b>Lịch Giỗ Chạp Gia Đình &amp; Văn Khấn Tự Điền</b> · Miễn phí · Không quảng cáo · Dữ liệu lưu trên máy của bạn</p>
+  <p>Phát triển bởi A Hưng · <a href="mailto:mdahahung@gmail.com">mdahahung@gmail.com</a></p>
+</footer>
+</body>
+</html>
