@@ -202,6 +202,30 @@
       <ul id="soonList" class="mt-2 divide-y divide-kem-300"></ul>
     </div>
 
+    <!-- Lịch Tuần / Tháng / Năm âm lịch -->
+    <div class="bg-white rounded-2xl border border-kem-300 shadow-sm p-3 xs:p-4">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <div class="flex rounded-xl border border-kem-300 overflow-hidden" role="group" aria-label="Kiểu lịch">
+          <button class="cal-view px-3 xs:px-4 py-2 text-sm font-semibold" data-view="tuan">Tuần</button>
+          <button class="cal-view px-3 xs:px-4 py-2 text-sm font-semibold border-l border-kem-300" data-view="thang">Tháng</button>
+          <button class="cal-view px-3 xs:px-4 py-2 text-sm font-semibold border-l border-kem-300" data-view="nam">Năm âm lịch</button>
+        </div>
+        <div class="flex items-center gap-1 ml-auto">
+          <button id="calPrev" class="w-10 h-10 rounded-full border border-kem-300 text-xl leading-none" aria-label="Trước">‹</button>
+          <button id="calToday" class="px-3 h-10 rounded-full border border-kem-300 text-sm font-semibold">Hôm nay</button>
+          <button id="calNext" class="w-10 h-10 rounded-full border border-kem-300 text-xl leading-none" aria-label="Sau">›</button>
+        </div>
+      </div>
+      <h2 id="calTitle" class="font-serif font-bold text-lg text-man-800 text-center mb-2"></h2>
+      <div id="calBody"></div>
+      <div id="calDetail" class="mt-3 rounded-xl bg-kem-50 border border-kem-200 p-3 text-sm"></div>
+      <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-man-700 align-middle"></span> Ngày giỗ</span>
+        <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-violet-600 align-middle"></span> Cúng tuần</span>
+        <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-vang-500 align-middle"></span> Mùng Một / Rằm</span>
+      </p>
+    </div>
+
     <div>
       <div class="flex items-center justify-between mb-3">
         <h2 class="font-serif text-xl xs:text-2xl font-bold text-man-800">Ngày giỗ sắp tới</h2>
@@ -245,6 +269,38 @@
 
     <p class="text-sm text-stone-500" id="gioYearNote"></p>
     <div id="gioList" class="space-y-3"></div>
+
+    <!-- Lịch cúng tuần 49 ngày cho người mới mất -->
+    <div class="bg-white rounded-2xl border border-violet-200 shadow-sm p-4 space-y-3">
+      <h2 class="font-serif text-xl font-bold text-man-800">Lịch cúng tuần (49 ngày)</h2>
+      <p class="text-sm text-stone-600">Nhập ngày mất theo <b>Âm lịch</b> để có lịch cúng 7 tuần, kết thúc ở lễ 49 ngày. Cách tính: <b>ngày mất là ngày thứ 1</b>, mỗi tuần cách nhau 7 ngày.</p>
+      <form id="tuanForm" class="space-y-3">
+        <label class="block">
+          <span class="text-sm text-stone-600">Tên người mất</span>
+          <input name="ten" required maxlength="160" placeholder="VD: Ông Nguyễn Văn Bình" class="mt-1 w-full px-4 py-3 rounded-xl border border-kem-300 focus:outline-none focus:ring-2 focus:ring-vang-500">
+        </label>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="block">
+            <span class="text-sm text-stone-600">Ngày mất (ÂL)</span>
+            <select name="ngay" class="mt-1 w-full px-2 xs:px-3 py-3 rounded-xl border border-kem-300 bg-white"></select>
+          </label>
+          <label class="block">
+            <span class="text-sm text-stone-600">Tháng (ÂL)</span>
+            <select name="thang" class="mt-1 w-full px-2 xs:px-3 py-3 rounded-xl border border-kem-300 bg-white"></select>
+          </label>
+          <label class="block">
+            <span class="text-sm text-stone-600">Năm (ÂL)</span>
+            <input name="nam" type="number" inputmode="numeric" min="1900" max="2099" required class="mt-1 w-full px-2 xs:px-3 py-3 rounded-xl border border-kem-300">
+          </label>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="nhuan" class="w-5 h-5 accent-[#6d28d9]"> Tháng nhuận</label>
+          <span id="tuanPreview" class="text-sm text-violet-800 font-medium"></span>
+          <button type="submit" class="ml-auto bg-violet-700 hover:bg-violet-800 text-white font-semibold px-5 py-3 rounded-xl">+ Lập lịch</button>
+        </div>
+      </form>
+      <div id="tuanList" class="space-y-3"></div>
+    </div>
   </section>
 
   <!-- ================================================================
@@ -415,6 +471,11 @@
       </label>
     </div>
     <p class="text-sm text-man-700 font-medium min-h-[1.25rem]" id="gioPreview"></p>
+    <label class="block">
+      <span class="text-sm text-stone-600">Năm mất (Âm lịch) <span class="text-stone-400">· không bắt buộc</span></span>
+      <input name="namMat" type="number" inputmode="numeric" min="1900" max="2099" placeholder="VD: 2026" class="mt-1 w-full px-4 py-3 rounded-xl border border-kem-300 focus:outline-none focus:ring-2 focus:ring-vang-500">
+      <span class="text-xs text-violet-700">Người mất chưa quá 49 ngày: nhập năm mất, app tự lập lịch cúng tuần.</span>
+    </label>
     <label class="block">
       <span class="text-sm text-stone-600">Nơi cúng / Nhà thờ họ</span>
       <input name="diaDiem" maxlength="200" placeholder="VD: Nhà thờ họ Nguyễn, thôn Đông" class="mt-1 w-full px-4 py-3 rounded-xl border border-kem-300 focus:outline-none focus:ring-2 focus:ring-vang-500">
@@ -811,6 +872,7 @@ const Core = (function () {
       ten, ngay, thang,
       quanHe: clean(o.quanHe, 60),
       diaDiem: clean(o.diaDiem, 200),
+      namMat: Number.isInteger(Number(o.namMat)) && o.namMat !== null && o.namMat !== '' && +o.namMat >= 1900 && +o.namMat <= 2099 ? +o.namMat : null,
       ghiChu: clean(o.ghiChu, 1000),
       taoLuc: validIso(o.taoLuc) ? o.taoLuc : now,
       capNhat: validIso(o.capNhat) ? o.capNhat : (validIso(o.taoLuc) ? o.taoLuc : now)
@@ -914,7 +976,47 @@ const Core = (function () {
     return { list, fixed, bad: arr.length - valid.length };
   }
 
-  return { esc, uid, clean, normalizeItem, dedupeIds, parseList, dupKey, findConflict, mergeImport, nextOccurrence, fillTemplate };
+  /** 7 mốc cúng tuần (tuần 7 = lễ 49 ngày), TÍNH CẢ NGÀY MẤT là ngày 1:
+   *  tuần n rơi vào ngày mất + (7n − 1) ngày. iso = 'YYYY-MM-DD' (dương lịch). Trả về [] nếu ngày sai. */
+  function cungTuan(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return [];
+    const jd0 = Lunar.jdFromDate(+m[3], +m[2], +m[1]);
+    const back = Lunar.jdToDate(jd0);
+    if (back[0] !== +m[3] || back[1] !== +m[2]) return [];     // ngày không tồn tại, VD 31/02
+    return [1, 2, 3, 4, 5, 6, 7].map(n => { const jd = jd0 + 7 * n - 1; return { tuan: n, jd, date: Lunar.jdToDate(jd) }; });
+  }
+
+  /** Ngày mất Âm lịch → 'YYYY-MM-DD' dương lịch; null nếu ngày âm không tồn tại
+   *  (tháng thiếu không có ngày 30, năm không nhuận tháng đó, năm ngoài 1900–2099). */
+  function lunarDeathIso(d, m, y, leap) {
+    if (![d, m, y].every(Number.isInteger) || d < 1 || d > 30 || m < 1 || m > 12 || y < 1900 || y > 2099) return null;
+    const s = Lunar.lunarToSolar(d, m, y, leap ? 1 : 0);
+    if (!s) return null;
+    const back = Lunar.solarToLunar(s[0], s[1], s[2]);
+    if (back.day !== d || back.month !== m || back.year !== y || !!back.leap !== !!leap) return null;
+    const p = n => String(n).padStart(2, '0');
+    return `${s[2]}-${p(s[1])}-${p(s[0])}`;
+  }
+
+  /** Ngày giỗ có năm mất và người mất chưa quá 49 ngày (tính cả ngày mất) → 'YYYY-MM-DD' ngày mất; ngược lại null.
+   *  shortcut: ngày mất trong tháng nhuận được coi như tháng chính (form giỗ không có ô nhuận) — dùng form Lịch cúng tuần nếu mất vào tháng nhuận. */
+  function recentDeathIso(it, todayJd) {
+    if (!it || !it.namMat) return null;
+    const iso = lunarDeathIso(it.ngay, it.thang, it.namMat, false);
+    if (!iso) return null;
+    const [y, m, d] = iso.split('-').map(Number);
+    const since = todayJd - Lunar.jdFromDate(d, m, y);
+    return since >= 0 && since <= 48 ? iso : null;
+  }
+
+  /** Ngày giỗ `it` có rơi vào ngày âm L không (tháng nhuận không tính; giỗ ngày 30 gặp tháng thiếu → ngày 29) */
+  function gioMatches(it, L, monthLen) {
+    if (L.leap || it.thang !== L.month) return false;
+    return it.ngay === L.day || (it.ngay === 30 && L.day === 29 && monthLen() === 29);
+  }
+
+  return { esc, uid, clean, normalizeItem, dedupeIds, parseList, dupKey, findConflict, mergeImport, nextOccurrence, fillTemplate, cungTuan, gioMatches, lunarDeathIso, recentDeathIso };
 })();
 // ==CORE_END==
 // ==STATE_START==
@@ -929,7 +1031,8 @@ const Store = (function () {
     tab: 'lichGioChap.tab',
     rm: 'lichGioChap.rmSize',
     print: 'lichGioChap.inAn.v1',
-    notified: 'lichGioChap.daNhac'
+    notified: 'lichGioChap.daNhac',
+    tuan: 'lichGioChap.cungTuan.v1'
   };
   function read(key, fallback) {
     try {
@@ -1111,6 +1214,200 @@ function findNextLunarDay(d) {
 }
 
 /* =====================================================================
+   4b. LỊCH CÚNG TUẦN — người mới mất, 7 tuần đến lễ 49 ngày
+   Lưu riêng ở localStorage; mỗi lần ghi đọc lại bản mới nhất (không mất thay đổi của tab khác).
+   ===================================================================== */
+const Tuan = {
+  /** Danh sách đã kiểm tra: [{id, ten, ngayMat:'YYYY-MM-DD'}] */
+  list() {
+    const d = Store.read(Store.KEYS.tuan, []);
+    return Array.isArray(d) ? d.map(o => {
+      const ten = Core.clean(o && o.ten, 160);
+      const ngayMat = o && typeof o.ngayMat === 'string' ? o.ngayMat : '';
+      if (!ten || !Core.cungTuan(ngayMat).length) return null;
+      return { id: typeof o.id === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(o.id) ? o.id : Core.uid(), ten, ngayMat };
+    }).filter(Boolean) : [];
+  },
+  add(ten, ngayMat) {
+    ten = Core.clean(ten, 160);
+    if (!ten || !Core.cungTuan(ngayMat).length) { UI.toast('Vui lòng nhập tên và ngày mất hợp lệ.', 'err'); return false; }
+    const next = [...this.list(), { id: Core.uid(), ten, ngayMat }];
+    if (!Store.write(Store.KEYS.tuan, next)) return false;
+    Render.all();
+    return true;
+  },
+  /** Lưu ngày giỗ có năm mất mà người mất chưa quá 49 ngày → tự lập lịch cúng tuần (nếu chưa có). Trả về true khi vừa lập. */
+  autoFromGio(it) {
+    const t = UI.today();
+    const iso = Core.recentDeathIso(it, Lunar.jdFromDate(t.getDate(), t.getMonth() + 1, t.getFullYear()));
+    if (!iso) return false;
+    const key = Core.dupKey({ ten: it.ten, ngay: 0, thang: 0 });
+    if (this.list().some(x => x.ngayMat === iso && Core.dupKey({ ten: x.ten, ngay: 0, thang: 0 }) === key)) return false;
+    return this.add(it.ten, iso);
+  },
+  remove(id) {
+    const it = this.list().find(x => x.id === id);
+    if (!it || !confirm(`Xóa lịch cúng tuần của “${it.ten}”?`)) return;
+    if (Store.write(Store.KEYS.tuan, this.list().filter(x => x.id !== id))) { Render.all(); UI.toast('Đã xóa lịch cúng tuần.'); }
+  },
+  /** Map 'jd' → ['Tuần 3 · Tên', …] để đánh dấu trên lịch */
+  byJd() {
+    const map = new Map();
+    for (const p of this.list()) for (const t of Core.cungTuan(p.ngayMat)) {
+      const label = `${t.tuan === 7 ? 'Lễ 49 ngày' : 'Cúng tuần ' + t.tuan} · ${p.ten}`;
+      map.set(t.jd, [...(map.get(t.jd) || []), label]);
+    }
+    return map;
+  },
+  render() {
+    const todayJd = Lunar.jdFromDate(UI.today().getDate(), UI.today().getMonth() + 1, UI.today().getFullYear());
+    const list = this.list();
+    $('#tuanList').innerHTML = list.length ? list.map(p => {
+      const rows = Core.cungTuan(p.ngayMat);
+      const done = rows[6].jd < todayJd;
+      const [y, m, d] = p.ngayMat.split('-');
+      const LM = Lunar.solarToLunar(+d, +m, +y);
+      return `<div class="rounded-xl border ${done ? 'border-stone-200 opacity-75' : 'border-violet-200'} p-3">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <p class="font-bold mr-auto break-words">${esc(p.ten)} <span class="text-sm font-normal text-stone-500">· mất ${Lunar.dayName(LM.day)} ${Lunar.monthName(LM.month, LM.leap)} năm ${Lunar.yearCanChi(LM.year)} (${d}/${m}/${y})${done ? ' · đã xong 49 ngày' : ''}</span></p>
+          <button class="px-3 py-1.5 rounded-lg border border-red-300 text-red-700 text-sm font-semibold" data-tuan-del="${esc(p.id)}">Xóa</button>
+        </div>
+        <ol class="divide-y divide-kem-200 text-sm">${rows.map(t => {
+          const dt = new Date(t.date[2], t.date[1] - 1, t.date[0]);
+          const L = Lunar.solarToLunar(t.date[0], t.date[1], t.date[2]);
+          const left = t.jd - todayJd;
+          const st = left < 0 ? '<span class="text-stone-400">đã qua</span>' : left === 0 ? '<b class="text-white bg-violet-700 rounded-full px-2">Hôm nay</b>' : `<b class="text-violet-700">còn ${left} ngày</b>`;
+          return `<li class="py-1.5 flex flex-wrap gap-x-3 ${left === 0 ? 'bg-violet-50 -mx-1 px-1 rounded' : ''}">
+            <span class="w-24 shrink-0 font-semibold ${t.tuan === 7 ? 'text-man-700' : ''}">${t.tuan === 7 ? 'Tuần 7 · 49 ngày' : 'Tuần ' + t.tuan}</span>
+            <span>${UI.THU[dt.getDay()]}, ${UI.fmtDate(dt)} <span class="text-stone-500">(${L.day}/${L.month}${L.leap ? ' nhuận' : ''} ÂL)</span></span>
+            <span class="ml-auto">${st}</span></li>`;
+        }).join('')}</ol></div>`;
+    }).join('') : '<p class="text-sm text-stone-500">Chưa có lịch cúng tuần nào.</p>';
+  }
+};
+
+/* =====================================================================
+   4c. LỊCH TUẦN / THÁNG / NĂM ÂM LỊCH (trang chủ)
+   ===================================================================== */
+const Cal = {
+  view: 'tuan',      // mặc định mở lịch tuần
+  anchor: null,      // ngày đang xem (Date)
+  selected: null,    // ngày đang chọn (Date)
+
+  /** Sự kiện của một ngày dương: giỗ, cúng tuần, mùng Một/Rằm */
+  events(dt, tuanMap) {
+    const L = Lunar.solarToLunar(dt.getDate(), dt.getMonth() + 1, dt.getFullYear());
+    let len = null;
+    const monthLen = () => (len ??= Lunar.monthLength(L.month, L.year));
+    const gio = State.list.filter(it => Core.gioMatches(it, L, monthLen));
+    return { L, gio, tuan: tuanMap.get(L.jd) || [], ram: L.day === 15, mung1: L.day === 1 };
+  },
+
+  dayCell(dt, ev, opts) {
+    const t = UI.today(), isToday = +dt === +t, isSel = +dt === +this.selected;
+    const lunar = ev.L.day === 1 ? `${ev.L.day}/${ev.L.month}${ev.L.leap ? 'n' : ''}` : ev.L.day;
+    const dots = (ev.gio.length ? '<i class="w-1.5 h-1.5 rounded-full bg-man-700"></i>' : '') +
+      (ev.tuan.length ? '<i class="w-1.5 h-1.5 rounded-full bg-violet-600"></i>' : '') +
+      (ev.ram || ev.mung1 ? '<i class="w-1.5 h-1.5 rounded-full bg-vang-500"></i>' : '');
+    return `<button type="button" data-cal-day="${UI.isoDate(dt)}" class="relative flex flex-col items-center justify-start rounded-lg py-1 min-h-[52px] ${opts.dim ? 'opacity-40' : ''}
+      ${isSel ? 'bg-man-700 text-white' : ev.gio.length ? 'bg-man-50' : 'hover:bg-kem-100'} ${isToday && !isSel ? 'ring-2 ring-vang-500' : ''}"
+      aria-label="${UI.fmtDate(dt)}, âm lịch ${ev.L.day}/${ev.L.month}${ev.gio.length ? ', có ngày giỗ' : ''}${ev.tuan.length ? ', có cúng tuần' : ''}">
+      <span class="font-bold leading-tight ${dt.getDay() === 0 && !isSel ? 'text-red-700' : ''}">${dt.getDate()}</span>
+      <span class="text-[11px] leading-tight ${isSel ? 'text-kem-200' : ev.L.day === 1 || ev.L.day === 15 ? 'text-vang-700 font-semibold' : 'text-stone-500'}">${lunar}</span>
+      <span class="flex gap-0.5 mt-0.5">${dots}</span></button>`;
+  },
+
+  render() {
+    if (!this.anchor) this.anchor = UI.today();
+    if (!this.selected) this.selected = UI.today();
+    $$('.cal-view').forEach(b => {
+      const on = b.dataset.view === this.view;
+      b.classList.toggle('bg-man-700', on); b.classList.toggle('text-white', on); b.setAttribute('aria-pressed', String(on));
+    });
+    const tuanMap = Tuan.byJd(), a = this.anchor;
+    const head = '<div class="grid grid-cols-7 text-center text-xs font-semibold text-stone-500 mb-1">' +
+      ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((d, i) => `<span class="${i === 6 ? 'text-red-700' : ''}">${d}</span>`).join('') + '</div>';
+    const mondayOf = d => new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7);
+
+    if (this.view === 'tuan') {
+      const mon = mondayOf(a), days = [...Array(7)].map((_, i) => new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i));
+      $('#calTitle').textContent = `Tuần ${UI.fmtDate(days[0])} – ${UI.fmtDate(days[6])}`;
+      $('#calBody').innerHTML = head + '<div class="grid grid-cols-7 gap-1">' + days.map(d => this.dayCell(d, this.events(d, tuanMap), {})).join('') + '</div>';
+    } else if (this.view === 'thang') {
+      const first = new Date(a.getFullYear(), a.getMonth(), 1), start = mondayOf(first);
+      const L1 = Lunar.solarToLunar(1, a.getMonth() + 1, a.getFullYear());
+      $('#calTitle').textContent = `Tháng ${a.getMonth() + 1}/${a.getFullYear()} · năm ${Lunar.yearCanChi(L1.year)}`;
+      const cells = [];
+      for (let i = 0; i < 42; i++) {
+        const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+        if (i >= 35 && d.getMonth() !== a.getMonth()) break;      // bỏ hàng thừa cuối
+        cells.push(this.dayCell(d, this.events(d, tuanMap), { dim: d.getMonth() !== a.getMonth() }));
+      }
+      $('#calBody').innerHTML = head + '<div class="grid grid-cols-7 gap-1">' + cells.join('') + '</div>';
+    } else {
+      this.renderYear(tuanMap);
+    }
+    this.renderDetail(tuanMap);
+  },
+
+  /** Năm âm lịch: 12 (13 nếu nhuận) tháng, ngày bắt đầu/kết thúc, đủ/thiếu, ngày giỗ trong tháng */
+  renderYear(tuanMap) {
+    const LA = Lunar.solarToLunar(this.anchor.getDate(), this.anchor.getMonth() + 1, this.anchor.getFullYear());
+    const y = LA.year, s = Lunar.lunarToSolar(1, 1, y, 0), e = Lunar.lunarToSolar(1, 1, y + 1, 0);
+    const jd0 = Lunar.jdFromDate(s[0], s[1], s[2]), jd1 = Lunar.jdFromDate(e[0], e[1], e[2]);
+    const months = [];
+    for (let jd = jd0; jd < jd1; jd++) {
+      const [d, m, yy] = Lunar.jdToDate(jd), L = Lunar.solarToLunar(d, m, yy);
+      let cur = months[months.length - 1];
+      if (!cur || cur.month !== L.month || cur.leap !== L.leap) months.push(cur = { month: L.month, leap: L.leap, start: [d, m, yy], days: 0, gio: [], tuan: 0 });
+      cur.days++; cur.end = [d, m, yy];
+      const dt = new Date(yy, m - 1, d), ev = this.events(dt, tuanMap);
+      ev.gio.forEach(g => cur.gio.push(`${L.day} · ${g.ten}`));
+      cur.tuan += ev.tuan.length;
+    }
+    const todayL = Lunar.solarToLunar(UI.today().getDate(), UI.today().getMonth() + 1, UI.today().getFullYear());
+    $('#calTitle').textContent = `Năm ${Lunar.yearCanChi(y)} ${y} (Âm lịch) · ${UI.pad(s[0])}/${UI.pad(s[1])}/${s[2]} – ${UI.pad(months[months.length - 1].end[0])}/${UI.pad(months[months.length - 1].end[1])}/${months[months.length - 1].end[2]}`;
+    $('#calBody').innerHTML = '<div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">' + months.map(mo => {
+      const now = todayL.year === y && todayL.month === mo.month && todayL.leap === mo.leap;
+      return `<button type="button" data-cal-day="${mo.start[2]}-${UI.pad(mo.start[1])}-${UI.pad(mo.start[0])}" data-cal-month="1"
+        class="text-left rounded-xl border p-3 ${now ? 'border-vang-500 ring-2 ring-vang-500/40 bg-kem-50' : 'border-kem-300 hover:border-vang-500'}">
+        <p class="font-bold text-man-800">${Lunar.monthName(mo.month, mo.leap).replace(/^t/, 'T')} <span class="text-xs font-normal text-stone-500">· ${Lunar.monthCanChi(mo.month, y)} · ${mo.days === 30 ? 'đủ' : 'thiếu'} (${mo.days} ngày)</span></p>
+        <p class="text-xs text-stone-500">${UI.pad(mo.start[0])}/${UI.pad(mo.start[1])} → ${UI.pad(mo.end[0])}/${UI.pad(mo.end[1])}/${mo.end[2]}</p>
+        ${mo.gio.length ? `<p class="text-sm mt-1"><span class="text-man-700 font-semibold">Giỗ:</span> ${mo.gio.map(esc).join(', ')}</p>` : ''}
+        ${mo.tuan ? `<p class="text-sm text-violet-700">${mo.tuan} lễ cúng tuần</p>` : ''}</button>`;
+    }).join('') + '</div>';
+  },
+
+  renderDetail(tuanMap) {
+    const d = this.selected, ev = this.events(d, tuanMap), L = ev.L;
+    const items = [
+      ...ev.gio.map(g => `<li>🕯 <b>Giỗ</b> ${esc(g.ten)}${g.quanHe ? ' (' + esc(g.quanHe) + ')' : ''}${g.diaDiem ? ' · 📍 ' + esc(g.diaDiem) : ''}</li>`),
+      ...ev.tuan.map(x => `<li class="text-violet-800">🪷 ${esc(x)}</li>`),
+      ...(ev.mung1 ? ['<li>🌑 Mùng Một</li>'] : []), ...(ev.ram ? ['<li>🌕 Rằm</li>'] : [])
+    ];
+    $('#calDetail').innerHTML = `<p><b>${UI.THU[d.getDay()]}, ${UI.fmtDate(d)}</b> · Âm lịch: <b>${Lunar.dayName(L.day)} ${Lunar.monthName(L.month, L.leap)}</b> năm ${Lunar.yearCanChi(L.year)} · ngày ${Lunar.dayCanChi(L.jd)}</p>` +
+      (items.length ? `<ul class="mt-1 space-y-0.5">${items.join('')}</ul>` : '<p class="text-stone-500 mt-1">Không có ngày giỗ hay lễ cúng.</p>');
+  },
+
+  move(step) {
+    const a = this.anchor;
+    if (this.view === 'tuan') this.anchor = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 7 * step);
+    else if (this.view === 'thang') this.anchor = new Date(a.getFullYear(), a.getMonth() + step, 1);
+    else {
+      const L = Lunar.solarToLunar(a.getDate(), a.getMonth() + 1, a.getFullYear()), s = Lunar.lunarToSolar(1, 1, L.year + step, 0);
+      this.anchor = new Date(s[2], s[1] - 1, s[0]);
+    }
+    this.render();
+  },
+  pick(iso, fromYear) {
+    const [y, m, d] = iso.split('-').map(Number);
+    this.selected = this.anchor = new Date(y, m - 1, d);
+    if (fromYear) this.view = 'thang';      // bấm một tháng âm → mở lịch tháng chứa ngày đầu tháng đó
+    this.render();
+  }
+};
+
+/* =====================================================================
    5. RENDER — vẽ giao diện (dữ liệu người dùng luôn qua esc())
    ===================================================================== */
 const Render = {
@@ -1119,6 +1416,8 @@ const Render = {
     this.gioList();
     this.pickGio();
     this.navBadge();
+    Cal.render();
+    Tuan.render();
   },
 
   /* ---- Ô "Hôm nay" ---- */
@@ -1315,6 +1614,7 @@ const GioForm = {
     f.thang.value = it ? it.thang : 1;
     f.diaDiem.value = it ? it.diaDiem : '';
     f.ghiChu.value = it ? it.ghiChu : '';
+    f.namMat.value = it && it.namMat ? it.namMat : '';
     this.editingId = it ? it.id : '';
     this.openedStamp = it ? it.capNhat : '';
     $('#gioExternal').classList.add('hidden');
@@ -1352,7 +1652,7 @@ const GioForm = {
       id: id || Core.uid(),
       ten: f.ten.value, quanHe: f.quanHe.value,
       ngay: +f.ngay.value, thang: +f.thang.value,
-      diaDiem: f.diaDiem.value, ghiChu: f.ghiChu.value,
+      diaDiem: f.diaDiem.value, ghiChu: f.ghiChu.value, namMat: f.namMat.value,
       taoLuc: old ? old.taoLuc : undefined,
       capNhat: new Date().toISOString()
     });
@@ -1372,7 +1672,9 @@ const GioForm = {
     });
     if (!ok) return;                               // lỗi lưu: giữ form mở, không mất nội dung đang nhập
     UI.closeModal('gioModal');
-    UI.toast(old ? 'Đã cập nhật.' : 'Đã thêm ngày giỗ.');
+    UI.toast(Tuan.autoFromGio(item)
+      ? 'Đã lưu ngày giỗ và tự lập lịch cúng tuần (người mất chưa quá 49 ngày).'
+      : (old ? 'Đã cập nhật.' : 'Đã thêm ngày giỗ.'));
   },
   remove(it) {
     if (!confirm(`Xóa ngày giỗ của “${it.ten}” (ngày ${it.ngay}/${it.thang} ÂL)?\nThao tác này không hoàn tác được.`)) return;
@@ -2071,6 +2373,37 @@ function bindEvents() {
   });
   $('#btnNotify').addEventListener('click', () => Notify.enable());
 
+  // Lịch Tuần / Tháng / Năm âm lịch
+  $$('.cal-view').forEach(b => b.addEventListener('click', () => { Cal.view = b.dataset.view; Cal.anchor = Cal.selected; Cal.render(); }));
+  $('#calPrev').addEventListener('click', () => Cal.move(-1));
+  $('#calNext').addEventListener('click', () => Cal.move(1));
+  $('#calToday').addEventListener('click', () => { Cal.anchor = Cal.selected = UI.today(); Cal.render(); });
+  $('#calBody').addEventListener('click', e => {
+    const b = e.target.closest('[data-cal-day]');
+    if (b && /^\d{4}-\d{2}-\d{2}$/.test(b.dataset.calDay)) Cal.pick(b.dataset.calDay, !!b.dataset.calMonth);
+  });
+
+  // Lịch cúng tuần — nhập ngày mất theo Âm lịch, đổi sang Dương để tính
+  const tf = $('#tuanForm');
+  for (let i = 1; i <= 30; i++) tf.ngay.add(new Option(Lunar.dayName(i), i));
+  for (let i = 1; i <= 12; i++) tf.thang.add(new Option(Lunar.monthName(i).replace('tháng ', 'Tháng '), i));
+  const tL = Lunar.solarToLunar(UI.today().getDate(), UI.today().getMonth() + 1, UI.today().getFullYear());
+  tf.ngay.value = tL.day; tf.thang.value = tL.month; tf.nam.value = tL.year; tf.nhuan.checked = !!tL.leap;
+  const tuanIso = () => Core.lunarDeathIso(+tf.ngay.value, +tf.thang.value, +tf.nam.value, tf.nhuan.checked);
+  const tuanPreview = () => {
+    const iso = tuanIso();
+    $('#tuanPreview').textContent = iso ? `= ${iso.split('-').reverse().join('/')} dương lịch` : '⚠ Ngày âm này không có trong lịch';
+  };
+  ['ngay', 'thang', 'nam', 'nhuan'].forEach(n => tf[n].addEventListener('input', tuanPreview));
+  tuanPreview();
+  tf.addEventListener('submit', e => {
+    e.preventDefault();
+    const iso = tuanIso();
+    if (!iso) { UI.toast('Ngày âm này không có trong lịch (tháng thiếu không có ngày 30, hoặc năm đó không nhuận tháng này).', 'err'); return; }
+    if (Tuan.add(tf.ten.value, iso)) { tf.ten.value = ''; UI.toast('Đã lập lịch cúng tuần.'); }
+  });
+  $('#tuanList').addEventListener('click', e => { const b = e.target.closest('[data-tuan-del]'); if (b) Tuan.remove(b.dataset.tuanDel); });
+
   // Quản lý giỗ
   $('#btnAdd').addEventListener('click', () => GioForm.open());
   $('#searchBox').addEventListener('input', () => Render.gioList());
@@ -2192,6 +2525,7 @@ function bindEvents() {
       GioForm.onExternalChange();
       UI.toast('Danh sách ngày giỗ vừa được cập nhật từ tab hoặc cửa sổ khác.');
     }
+    if (e.key === Store.KEYS.tuan) Render.all();
     if (e.key === Store.KEYS.tpl || e.key === null) {
       const d = Store.read(Store.KEYS.tpl, {});
       State.customTpl = d && typeof d === 'object' && !Array.isArray(d) ? d : {};
