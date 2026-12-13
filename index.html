@@ -1245,6 +1245,10 @@ const Tuan = {
     if (this.list().some(x => x.ngayMat === iso && Core.dupKey({ ten: x.ten, ngay: 0, thang: 0 }) === key)) return false;
     return this.add(it.ten, iso);
   },
+  /** Sau khi nhập JSON: tự lập cúng tuần cho mọi ngày giỗ mới mất (chưa quá 49 ngày). Trả về số lịch vừa lập. */
+  autoFromList(items) {
+    return items.reduce((n, it) => n + (this.autoFromGio(it) ? 1 : 0), 0);
+  },
   remove(id) {
     const it = this.list().find(x => x.id === id);
     if (!it || !confirm(`Xóa lịch cúng tuần của “${it.ten}”?`)) return;
@@ -1754,8 +1758,9 @@ const Importer = {
     const r = State.commitIfUnchanged(snapshot, res.list);
     if (r === 'conflict') { UI.toast('Danh sách vừa thay đổi ở tab hoặc cửa sổ khác trong lúc nhập, nên chưa lưu gì. Vui lòng nhập lại file.', 'err'); return; }
     if (r !== 'ok') return;
-    const s = res.stats;
-    UI.toast(`Nhập xong: thêm ${s.added}, ghi đè ${s.overwritten}, bản sao ${s.copied}, bỏ qua ${s.skipped}.`);
+    const s = res.stats, nTuan = Tuan.autoFromList(incoming);
+    UI.toast(`Nhập xong: thêm ${s.added}, ghi đè ${s.overwritten}, bản sao ${s.copied}, bỏ qua ${s.skipped}.` +
+      (nTuan ? ` Tự lập ${nTuan} lịch cúng tuần.` : ''));
   },
 
   /** Bước 2b: thay thế toàn bộ */
@@ -1765,7 +1770,8 @@ const Importer = {
     const n = this.pending.length;
     if (!State.mutate(() => this.pending.slice())) return;
     UI.closeModal('importModal');
-    UI.toast(`Đã thay thế bằng ${n} ngày giỗ.`);
+    const nTuan = Tuan.autoFromList(this.pending);
+    UI.toast(`Đã thay thế bằng ${n} ngày giỗ.` + (nTuan ? ` Tự lập ${nTuan} lịch cúng tuần.` : ''));
   }
 };
 
