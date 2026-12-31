@@ -221,7 +221,7 @@
       <div id="calDetail" class="mt-3 rounded-xl bg-kem-50 border border-kem-200 p-3 text-sm"></div>
       <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-500">
         <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-man-700 align-middle"></span> Ngày giỗ</span>
-        <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-violet-600 align-middle"></span> Cúng tuần</span>
+        <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-violet-600 align-middle"></span> Cúng tuần / 49 / 100 ngày</span>
         <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-vang-500 align-middle"></span> Mùng Một / Rằm</span>
       </p>
     </div>
@@ -270,10 +270,10 @@
     <p class="text-sm text-stone-500" id="gioYearNote"></p>
     <div id="gioList" class="space-y-3"></div>
 
-    <!-- Lịch cúng tuần 49 ngày cho người mới mất -->
+    <!-- Lịch cúng tuần, 49 ngày, 100 ngày cho người mới mất -->
     <div class="bg-white rounded-2xl border border-violet-200 shadow-sm p-4 space-y-3">
-      <h2 class="font-serif text-xl font-bold text-man-800">Lịch cúng tuần (49 ngày)</h2>
-      <p class="text-sm text-stone-600">Nhập ngày mất theo <b>Âm lịch</b> để có lịch cúng 7 tuần, kết thúc ở lễ 49 ngày. Cách tính: <b>ngày mất là ngày thứ 1</b>, mỗi tuần cách nhau 7 ngày.</p>
+      <h2 class="font-serif text-xl font-bold text-man-800">Lịch cúng tuần, 49 ngày, 100 ngày</h2>
+      <p class="text-sm text-stone-600">Nhập ngày mất theo <b>Âm lịch</b> để có lịch cúng 7 tuần (tuần 7 là lễ 49 ngày) và lễ 100 ngày. Cách tính: <b>ngày mất là ngày thứ 1</b>, mỗi tuần cách nhau 7 ngày.</p>
       <form id="tuanForm" class="space-y-3">
         <label class="block">
           <span class="text-sm text-stone-600">Tên người mất</span>
@@ -474,7 +474,7 @@
     <label class="block">
       <span class="text-sm text-stone-600">Năm mất (Âm lịch) <span class="text-stone-400">· không bắt buộc</span></span>
       <input name="namMat" type="number" inputmode="numeric" min="1900" max="2099" placeholder="VD: 2026" class="mt-1 w-full px-4 py-3 rounded-xl border border-kem-300 focus:outline-none focus:ring-2 focus:ring-vang-500">
-      <span class="text-xs text-violet-700">Người mất chưa quá 49 ngày: nhập năm mất, app tự lập lịch cúng tuần.</span>
+      <span class="text-xs text-violet-700">Người mất chưa quá 100 ngày: nhập năm mất, app tự lập lịch cúng tuần, 49 ngày, 100 ngày.</span>
     </label>
     <label class="block">
       <span class="text-sm text-stone-600">Nơi cúng / Nhà thờ họ</span>
@@ -976,7 +976,7 @@ const Core = (function () {
     return { list, fixed, bad: arr.length - valid.length };
   }
 
-  /** 7 mốc cúng tuần (tuần 7 = lễ 49 ngày), TÍNH CẢ NGÀY MẤT là ngày 1:
+  /** 8 mốc cúng: 7 tuần (tuần 7 = lễ 49 ngày) và lễ 100 ngày, TÍNH CẢ NGÀY MẤT là ngày 1:
    *  tuần n rơi vào ngày mất + (7n − 1) ngày. iso = 'YYYY-MM-DD' (dương lịch). Trả về [] nếu ngày sai. */
   function cungTuan(iso) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
@@ -984,7 +984,11 @@ const Core = (function () {
     const jd0 = Lunar.jdFromDate(+m[3], +m[2], +m[1]);
     const back = Lunar.jdToDate(jd0);
     if (back[0] !== +m[3] || back[1] !== +m[2]) return [];     // ngày không tồn tại, VD 31/02
-    return [1, 2, 3, 4, 5, 6, 7].map(n => { const jd = jd0 + 7 * n - 1; return { tuan: n, jd, date: Lunar.jdToDate(jd) }; });
+    return [7, 14, 21, 28, 35, 42, 49, 100].map((ngay, i) => {
+      const jd = jd0 + ngay - 1;
+      const ten = ngay === 100 ? 'Cúng 100 ngày' : `Cúng tuần ${i + 1}${ngay === 49 ? ' (49 ngày)' : ''}`;
+      return { ngay, ten, jd, date: Lunar.jdToDate(jd) };
+    });
   }
 
   /** Ngày mất Âm lịch → 'YYYY-MM-DD' dương lịch; null nếu ngày âm không tồn tại
@@ -999,7 +1003,7 @@ const Core = (function () {
     return `${s[2]}-${p(s[1])}-${p(s[0])}`;
   }
 
-  /** Ngày giỗ có năm mất và người mất chưa quá 49 ngày (tính cả ngày mất) → 'YYYY-MM-DD' ngày mất; ngược lại null.
+  /** Ngày giỗ có năm mất và người mất chưa quá 100 ngày (tính cả ngày mất) → 'YYYY-MM-DD' ngày mất; ngược lại null.
    *  shortcut: ngày mất trong tháng nhuận được coi như tháng chính (form giỗ không có ô nhuận) — dùng form Lịch cúng tuần nếu mất vào tháng nhuận. */
   function recentDeathIso(it, todayJd) {
     if (!it || !it.namMat) return null;
@@ -1007,7 +1011,7 @@ const Core = (function () {
     if (!iso) return null;
     const [y, m, d] = iso.split('-').map(Number);
     const since = todayJd - Lunar.jdFromDate(d, m, y);
-    return since >= 0 && since <= 48 ? iso : null;
+    return since >= 0 && since <= 99 ? iso : null;
   }
 
   /** Ngày giỗ `it` có rơi vào ngày âm L không (tháng nhuận không tính; giỗ ngày 30 gặp tháng thiếu → ngày 29) */
@@ -1214,7 +1218,7 @@ function findNextLunarDay(d) {
 }
 
 /* =====================================================================
-   4b. LỊCH CÚNG TUẦN — người mới mất, 7 tuần đến lễ 49 ngày
+   4b. LỊCH CÚNG TUẦN — người mới mất: 7 tuần (49 ngày) và lễ 100 ngày
    Lưu riêng ở localStorage; mỗi lần ghi đọc lại bản mới nhất (không mất thay đổi của tab khác).
    ===================================================================== */
 const Tuan = {
@@ -1236,7 +1240,7 @@ const Tuan = {
     Render.all();
     return true;
   },
-  /** Lưu ngày giỗ có năm mất mà người mất chưa quá 49 ngày → tự lập lịch cúng tuần (nếu chưa có). Trả về true khi vừa lập. */
+  /** Lưu ngày giỗ có năm mất mà người mất chưa quá 100 ngày → tự lập lịch cúng tuần (nếu chưa có). Trả về true khi vừa lập. */
   autoFromGio(it) {
     const t = UI.today();
     const iso = Core.recentDeathIso(it, Lunar.jdFromDate(t.getDate(), t.getMonth() + 1, t.getFullYear()));
@@ -1245,7 +1249,7 @@ const Tuan = {
     if (this.list().some(x => x.ngayMat === iso && Core.dupKey({ ten: x.ten, ngay: 0, thang: 0 }) === key)) return false;
     return this.add(it.ten, iso);
   },
-  /** Sau khi nhập JSON: tự lập cúng tuần cho mọi ngày giỗ mới mất (chưa quá 49 ngày). Trả về số lịch vừa lập. */
+  /** Sau khi nhập JSON: tự lập cúng tuần cho mọi ngày giỗ mới mất (chưa quá 100 ngày). Trả về số lịch vừa lập. */
   autoFromList(items) {
     return items.reduce((n, it) => n + (this.autoFromGio(it) ? 1 : 0), 0);
   },
@@ -1258,7 +1262,7 @@ const Tuan = {
   byJd() {
     const map = new Map();
     for (const p of this.list()) for (const t of Core.cungTuan(p.ngayMat)) {
-      const label = `${t.tuan === 7 ? 'Lễ 49 ngày' : 'Cúng tuần ' + t.tuan} · ${p.ten}`;
+      const label = `${t.ten} · ${p.ten}`;
       map.set(t.jd, [...(map.get(t.jd) || []), label]);
     }
     return map;
@@ -1268,12 +1272,12 @@ const Tuan = {
     const list = this.list();
     $('#tuanList').innerHTML = list.length ? list.map(p => {
       const rows = Core.cungTuan(p.ngayMat);
-      const done = rows[6].jd < todayJd;
+      const done = rows[rows.length - 1].jd < todayJd;
       const [y, m, d] = p.ngayMat.split('-');
       const LM = Lunar.solarToLunar(+d, +m, +y);
       return `<div class="rounded-xl border ${done ? 'border-stone-200 opacity-75' : 'border-violet-200'} p-3">
         <div class="flex flex-wrap items-center gap-2 mb-2">
-          <p class="font-bold mr-auto break-words">${esc(p.ten)} <span class="text-sm font-normal text-stone-500">· mất ${Lunar.dayName(LM.day)} ${Lunar.monthName(LM.month, LM.leap)} năm ${Lunar.yearCanChi(LM.year)} (${d}/${m}/${y})${done ? ' · đã xong 49 ngày' : ''}</span></p>
+          <p class="font-bold mr-auto break-words">${esc(p.ten)} <span class="text-sm font-normal text-stone-500">· mất ${Lunar.dayName(LM.day)} ${Lunar.monthName(LM.month, LM.leap)} năm ${Lunar.yearCanChi(LM.year)} (${d}/${m}/${y})${done ? ' · đã xong 100 ngày' : ''}</span></p>
           <button class="px-3 py-1.5 rounded-lg border border-red-300 text-red-700 text-sm font-semibold" data-tuan-del="${esc(p.id)}">Xóa</button>
         </div>
         <ol class="divide-y divide-kem-200 text-sm">${rows.map(t => {
@@ -1282,7 +1286,7 @@ const Tuan = {
           const left = t.jd - todayJd;
           const st = left < 0 ? '<span class="text-stone-400">đã qua</span>' : left === 0 ? '<b class="text-white bg-violet-700 rounded-full px-2">Hôm nay</b>' : `<b class="text-violet-700">còn ${left} ngày</b>`;
           return `<li class="py-1.5 flex flex-wrap gap-x-3 ${left === 0 ? 'bg-violet-50 -mx-1 px-1 rounded' : ''}">
-            <span class="w-24 shrink-0 font-semibold ${t.tuan === 7 ? 'text-man-700' : ''}">${t.tuan === 7 ? 'Tuần 7 · 49 ngày' : 'Tuần ' + t.tuan}</span>
+            <span class="w-44 shrink-0 font-semibold ${t.ngay >= 49 ? 'text-man-700' : ''}">${t.ten}</span>
             <span>${UI.THU[dt.getDay()]}, ${UI.fmtDate(dt)} <span class="text-stone-500">(${L.day}/${L.month}${L.leap ? ' nhuận' : ''} ÂL)</span></span>
             <span class="ml-auto">${st}</span></li>`;
         }).join('')}</ol></div>`;
@@ -1677,7 +1681,7 @@ const GioForm = {
     if (!ok) return;                               // lỗi lưu: giữ form mở, không mất nội dung đang nhập
     UI.closeModal('gioModal');
     UI.toast(Tuan.autoFromGio(item)
-      ? 'Đã lưu ngày giỗ và tự lập lịch cúng tuần (người mất chưa quá 49 ngày).'
+      ? 'Đã lưu ngày giỗ và tự lập lịch cúng tuần (người mất chưa quá 100 ngày).'
       : (old ? 'Đã cập nhật.' : 'Đã thêm ngày giỗ.'));
   },
   remove(it) {

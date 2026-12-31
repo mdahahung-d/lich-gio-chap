@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Văn khấn mùng Một hằng tháng – cúng gia tiên và Thần linh","description":"Bài văn khấn mùng Một đầu tháng cúng gia tiên và Thần linh, Thổ địa, Táo quân. Xem ngày mùng Một sắp tới và tự điền tên người cúng, địa chỉ.","inLanguage":"vi","url":"https://lich-gio-chap.netlify.app/van-khan-mung-mot.html","image":"https://lich-gio-chap.netlify.app/og-image.png","dateModified":"2026-12-13","author":{"@type":"Person","name":"A Hưng"},"isPartOf":{"@type":"WebSite","name":"Lịch Giỗ Chạp Gia Đình & Văn Khấn Tự Điền","url":"https://lich-gio-chap.netlify.app/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Văn khấn mùng Một hằng tháng – cúng gia tiên và Thần linh","description":"Bài văn khấn mùng Một đầu tháng cúng gia tiên và Thần linh, Thổ địa, Táo quân. Xem ngày mùng Một sắp tới và tự điền tên người cúng, địa chỉ.","inLanguage":"vi","url":"https://lich-gio-chap.netlify.app/van-khan-mung-mot.html","image":"https://lich-gio-chap.netlify.app/og-image.png","dateModified":"2026-12-31","author":{"@type":"Person","name":"A Hưng"},"isPartOf":{"@type":"WebSite","name":"Lịch Giỗ Chạp Gia Đình & Văn Khấn Tự Điền","url":"https://lich-gio-chap.netlify.app/"}}</script>
 <style>
   :root { --man:#7a1f2b; --man-d:#5e1620; --kem:#fdf6e3; --kem-2:#f8eac4; --vien:#efd89a; --vang:#c99a2e; --chu:#292524; --mo:#57534e; }
   * { box-sizing: border-box; }
@@ -415,7 +415,7 @@ const Core = (function () {
     return { list, fixed, bad: arr.length - valid.length };
   }
 
-  /** 7 mốc cúng tuần (tuần 7 = lễ 49 ngày), TÍNH CẢ NGÀY MẤT là ngày 1:
+  /** 8 mốc cúng: 7 tuần (tuần 7 = lễ 49 ngày) và lễ 100 ngày, TÍNH CẢ NGÀY MẤT là ngày 1:
    *  tuần n rơi vào ngày mất + (7n − 1) ngày. iso = 'YYYY-MM-DD' (dương lịch). Trả về [] nếu ngày sai. */
   function cungTuan(iso) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
@@ -423,7 +423,11 @@ const Core = (function () {
     const jd0 = Lunar.jdFromDate(+m[3], +m[2], +m[1]);
     const back = Lunar.jdToDate(jd0);
     if (back[0] !== +m[3] || back[1] !== +m[2]) return [];     // ngày không tồn tại, VD 31/02
-    return [1, 2, 3, 4, 5, 6, 7].map(n => { const jd = jd0 + 7 * n - 1; return { tuan: n, jd, date: Lunar.jdToDate(jd) }; });
+    return [7, 14, 21, 28, 35, 42, 49, 100].map((ngay, i) => {
+      const jd = jd0 + ngay - 1;
+      const ten = ngay === 100 ? 'Cúng 100 ngày' : `Cúng tuần ${i + 1}${ngay === 49 ? ' (49 ngày)' : ''}`;
+      return { ngay, ten, jd, date: Lunar.jdToDate(jd) };
+    });
   }
 
   /** Ngày mất Âm lịch → 'YYYY-MM-DD' dương lịch; null nếu ngày âm không tồn tại
@@ -438,7 +442,7 @@ const Core = (function () {
     return `${s[2]}-${p(s[1])}-${p(s[0])}`;
   }
 
-  /** Ngày giỗ có năm mất và người mất chưa quá 49 ngày (tính cả ngày mất) → 'YYYY-MM-DD' ngày mất; ngược lại null.
+  /** Ngày giỗ có năm mất và người mất chưa quá 100 ngày (tính cả ngày mất) → 'YYYY-MM-DD' ngày mất; ngược lại null.
    *  shortcut: ngày mất trong tháng nhuận được coi như tháng chính (form giỗ không có ô nhuận) — dùng form Lịch cúng tuần nếu mất vào tháng nhuận. */
   function recentDeathIso(it, todayJd) {
     if (!it || !it.namMat) return null;
@@ -446,7 +450,7 @@ const Core = (function () {
     if (!iso) return null;
     const [y, m, d] = iso.split('-').map(Number);
     const since = todayJd - Lunar.jdFromDate(d, m, y);
-    return since >= 0 && since <= 48 ? iso : null;
+    return since >= 0 && since <= 99 ? iso : null;
   }
 
   /** Ngày giỗ `it` có rơi vào ngày âm L không (tháng nhuận không tính; giỗ ngày 30 gặp tháng thiếu → ngày 29) */

@@ -77,9 +77,10 @@ eq(Core.parseList('khong phai mang'),{list:[],fixed:0,bad:0},'parseList chịu �
 
 // Cúng tuần: tính cả ngày mất là ngày 1 → tuần n = ngày mất + 7n − 1; tuần 7 = 49 ngày
 const ct=Core.cungTuan('2026-12-13');
-eq(ct.map(x=>x.date.join('/')),['19/12/2026','26/12/2026','2/1/2027','9/1/2027','16/1/2027','23/1/2027','30/1/2027'],'Cúng tuần 1→7 từ ngày mất 13/12/2026');
+eq(ct.map(x=>x.date.join('/')),['19/12/2026','26/12/2026','2/1/2027','9/1/2027','16/1/2027','23/1/2027','30/1/2027','22/3/2027'],'Cúng tuần 1→7 và 100 ngày từ ngày mất 13/12/2026');
 eq(ct[6].jd-Lunar.jdFromDate(13,12,2026)+1,49,'Tuần 7 đúng ngày thứ 49 (tính cả ngày mất)');
-eq(Core.cungTuan('2028-02-29').length,7,'Ngày mất 29/02 năm nhuận hợp lệ');
+eq([ct[7].jd-Lunar.jdFromDate(13,12,2026)+1,ct[7].ten],[100,'Cúng 100 ngày'],'Mốc cuối đúng ngày thứ 100 (tính cả ngày mất)');
+eq(Core.cungTuan('2028-02-29').length,8,'Ngày mất 29/02 năm nhuận hợp lệ');
 eq([Core.cungTuan('2026-02-31'),Core.cungTuan(''),Core.cungTuan('<x>')],[[],[],[]],'Ngày mất sai bị từ chối');
 // Ngày mất nhập theo Âm lịch
 eq(Core.lunarDeathIso(23,10,2026,false),'2026-12-01','Ngày mất âm 23/10/2026 → 01/12/2026');
@@ -88,11 +89,11 @@ eq(Core.lunarDeathIso(1,7,2026,true),null,'Từ chối tháng nhuận không t�
 eq(Core.lunarDeathIso(30,12,2026,false),null,'Từ chối ngày 30 tháng thiếu');
 eq(Core.lunarDeathIso(30,3,2054,false),'2054-05-07','Nhận ngày 30 tháng đủ');
 eq([Core.lunarDeathIso(0,1,2026),Core.lunarDeathIso(1,13,2026),Core.lunarDeathIso(1,1,1800)],[null,null,null],'Từ chối ngày/tháng/năm ngoài miền');
-// Tự lập cúng tuần khi người mất chưa quá 49 ngày (mất 23/10/2026 ÂL = 01/12/2026)
+// Tự lập cúng tuần khi người mất chưa quá 100 ngày (mất 23/10/2026 ÂL = 01/12/2026)
 const jdMat=Lunar.jdFromDate(1,12,2026), gm={ten:'A',ngay:23,thang:10,namMat:2026};
 eq(Core.recentDeathIso(gm,jdMat),'2026-12-01','Ngay ngày mất → có cúng tuần');
-eq(Core.recentDeathIso(gm,jdMat+48),'2026-12-01','Ngày thứ 49 vẫn còn cúng tuần');
-eq(Core.recentDeathIso(gm,jdMat+49),null,'Quá 49 ngày → không tự lập');
+eq(Core.recentDeathIso(gm,jdMat+99),'2026-12-01','Ngày thứ 100 vẫn còn lễ cúng');
+eq(Core.recentDeathIso(gm,jdMat+100),null,'Quá 100 ngày → không tự lập');
 eq(Core.recentDeathIso(gm,jdMat-1),null,'Ngày mất ở tương lai → không tự lập');
 eq(Core.recentDeathIso({ten:'A',ngay:23,thang:10,namMat:null},jdMat),null,'Không có năm mất → không tự lập');
 eq(Core.normalizeItem({ten:'A',ngay:1,thang:1,namMat:'2026'}).namMat,2026,'Lưu năm mất');
